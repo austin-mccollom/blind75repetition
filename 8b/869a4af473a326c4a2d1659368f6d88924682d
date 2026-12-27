@@ -1,0 +1,29 @@
+src/progress.ts
+  s_bb8b9f58c1616d::t_843a9f275df0d4 1-67
+src/main.ts
+  s_bb8b9f58c1616d::t_843a9f275df0d4 18,29,70
+src/sidebar.ts
+  s_bb8b9f58c1616d::t_843a9f275df0d4 1-47,49-123
+  s_bb8b9f58c1616d::t_c90127481b079c 48
+src/progress.test.ts
+  s_bb8b9f58c1616d::t_843a9f275df0d4 1-41
+src/styles.css
+  s_bb8b9f58c1616d::t_099a319b3993f0 264
+  s_bb8b9f58c1616d::t_843a9f275df0d4 143-263,265-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b869a4af473a326c4a2d1659368f6d88924682d",
+  "prompts": {},
+  "sessions": {
+    "s_bb8b9f58c1616d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60dcb3a9-fe78-420d-a5a3-56bdb85e1eae",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Austin McCollom <austinmccollom@gmail.com>"
+    }
+  }
+}
