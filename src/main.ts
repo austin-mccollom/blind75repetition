@@ -15,6 +15,7 @@ import {
   recordSuccess,
   startSolve,
 } from "./schedule";
+import { mountSidebar } from "./sidebar";
 import {
   loadOrFresh,
   parseState,
@@ -25,6 +26,7 @@ import type { AppState, Screen } from "./types";
 import { formatRemainingMs, remainingMs } from "./timer";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
+const updateSidebar = mountSidebar();
 let state: AppState = loadOrFresh();
 let screen: Screen = { kind: "caughtUp" };
 let tickTimer: number | null = null;
@@ -65,6 +67,7 @@ function maybeAlarm(): void {
 }
 
 function render(): void {
+  updateSidebar(state, todayLocal());
   app.innerHTML = "";
 
   const header = document.createElement("header");

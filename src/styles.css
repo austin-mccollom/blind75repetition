@@ -140,3 +140,147 @@ button:disabled {
   color: #9aa0a6;
   margin-top: 0.75rem;
 }
+
+.sidebar-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  width: min(22rem, 100vw);
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #1c1f26;
+  border-left: 1px solid #2a2f3a;
+}
+
+.sidebar[hidden] {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  body.sidebar-open {
+    padding-right: 22rem;
+  }
+}
+
+.sidebar h2 {
+  font-size: 1.15rem;
+  margin: 0 0 1.25rem;
+}
+
+.sidebar h3 {
+  font-size: 0.95rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.progress-headline {
+  margin: 0 0 0.5rem;
+}
+
+.progress-headline strong {
+  font-size: 1.75rem;
+}
+
+.progress-bar {
+  display: flex;
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #3a404d;
+}
+
+.progress-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.sidebar .progress-legend {
+  margin-top: 0.75rem;
+}
+
+.progress-legend li,
+.progress-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-legend strong {
+  margin-left: auto;
+}
+
+.dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+.status-mastered {
+  background: #81c995;
+}
+
+.status-reviewing {
+  background: #8ab4f8;
+}
+
+.status-learning {
+  background: #f28b82;
+}
+
+.status-new {
+  background: #3a404d;
+}
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.progress-stats dt {
+  color: #9aa0a6;
+}
+
+.progress-stats dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.progress-list li {
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+}
+
+.progress-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.progress-list a:hover {
+  text-decoration: underline;
+}
+
+.progress-list .due {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #9aa0a6;
+}
