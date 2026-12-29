@@ -1,0 +1,25 @@
+src/main.ts
+  s_bb8b9f58c1616d::t_7c379ccd8421f5 12-13,93-107
+src/schedule.ts
+  s_bb8b9f58c1616d::t_7c379ccd8421f5 165-169,171-174,177,189-202
+  s_bb8b9f58c1616d::t_55b6e03230bd0d 203
+src/schedule.test.ts
+  s_bb8b9f58c1616d::t_7c379ccd8421f5 4-5,32-49
+  s_bb8b9f58c1616d::t_8ae9b910347f91 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4708fca83bcd9081d1a08c7e4260a9e30d506dcd",
+  "prompts": {},
+  "sessions": {
+    "s_bb8b9f58c1616d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60dcb3a9-fe78-420d-a5a3-56bdb85e1eae",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Austin McCollom <austinmccollom@gmail.com>"
+    }
+  }
+}
