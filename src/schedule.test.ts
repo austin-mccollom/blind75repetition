@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { addDays } from "./dates";
 import {
+  canContinueToday,
+  continueToday,
   freshState,
   openApp,
   recordComplete,
@@ -26,6 +28,25 @@ function succeed(state: ReturnType<typeof freshState>, today: string, id: string
   let s = startSolve(state, id, Date.now());
   return recordSuccess(s, today);
 }
+
+describe("continueToday", () => {
+  it("starts the next batch the same day and locks again when finished", () => {
+    let s = openApp(freshState(), MON).state;
+    expect(canContinueToday(s, MON)).toBe(false);
+    for (const id of [A, B, C]) s = succeed(s, MON, id);
+    expect(openApp(s, MON).screen).toEqual({ kind: "doneToday" });
+
+    const more = continueToday(s, MON);
+    expect(more.screen).toEqual({ kind: "problem", problemId: D });
+    expect(more.state.queue.map((q) => q.problemId)).toEqual([D, E, F]);
+    expect(openApp(more.state, MON).screen).toEqual(more.screen);
+    expect(more.state.progress[A]).toEqual(s.progress[A]);
+
+    s = more.state;
+    for (const id of [D, E, F]) s = succeed(s, MON, id);
+    expect(openApp(s, MON).screen).toEqual({ kind: "doneToday" });
+  });
+});
 
 describe("schedule", () => {
   it("Monday–Thursday queue story", () => {

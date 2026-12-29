@@ -162,12 +162,19 @@ export function openApp(state: AppState, today: string): OpenResult {
     return { state: s, screen: screenForState(s) };
   }
 
-  const queue = buildQueue(s, today);
+  return openQueue(s, today);
+}
+
+function openQueue(state: AppState, today: string): OpenResult {
+  const queue = buildQueue(state, today);
   if (queue.length === 0) {
-    return { state: { ...s, queue: [], queueFinishedOn: today }, screen: { kind: "caughtUp" } };
+    return {
+      state: { ...state, queue: [], queueFinishedOn: today },
+      screen: { kind: "caughtUp" },
+    };
   }
 
-  let withIntro = s;
+  let withIntro = state;
   for (const item of queue) {
     withIntro = ensureIntroduced(withIntro, item.problemId);
   }
@@ -177,6 +184,21 @@ export function openApp(state: AppState, today: string): OpenResult {
     state: { ...withIntro, queue, queueFinishedOn: null },
     screen: { kind: "problem", problemId: next },
   };
+}
+
+/** Whether another batch can be started after today's queue is finished. */
+export function canContinueToday(state: AppState, today: string): boolean {
+  return (
+    !state.attempt &&
+    !queueHasPending(state) &&
+    buildQueue(state, today).length > 0
+  );
+}
+
+/** Starts another batch today, past the usual daily limit, at the user's request. */
+export function continueToday(state: AppState, today: string): OpenResult {
+  if (!canContinueToday(state, today)) return openApp(state, today);
+  return openQueue(state, today);
 }
 
 export function startSolve(

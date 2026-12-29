@@ -9,6 +9,8 @@ import {
 import { todayLocal } from "./dates";
 import { getProblem } from "./problems";
 import {
+  canContinueToday,
+  continueToday,
   openApp,
   recordComplete,
   recordFail,
@@ -88,6 +90,21 @@ function render(): void {
     msg.className = "status-msg";
     msg.textContent = "Done for today";
     card.append(msg);
+    if (canContinueToday(state, todayLocal())) {
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const moreBtn = document.createElement("button");
+      moreBtn.className = "primary";
+      moreBtn.textContent = "Keep going";
+      moreBtn.addEventListener("click", () => {
+        const result = continueToday(state, todayLocal());
+        persist(result.state);
+        screen = result.screen;
+        render();
+      });
+      actions.append(moreBtn);
+      card.append(actions);
+    }
   } else if (screen.kind === "caughtUp") {
     const msg = document.createElement("p");
     msg.className = "status-msg";
